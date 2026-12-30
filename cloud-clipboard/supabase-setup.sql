@@ -1,11 +1,25 @@
+-- Run once in Supabase SQL Editor.
 create extension if not exists pgcrypto;
-create table if not exists public.clipboards(id uuid primary key default gen_random_uuid(),code_hash text not null unique,created_at timestamptz not null default now(),expires_at timestamptz not null);
-create table if not exists public.clipboard_items(id uuid primary key default gen_random_uuid(),clipboard_id uuid not null references public.clipboards(id) on delete cascade,kind text not null check(kind in ('text','code','file','image')),title text,content text,file_path text,file_name text,mime_type text,file_size bigint,created_at timestamptz not null default now());
-create index if not exists clipboard_items_clipboard_id_idx on public.clipboard_items(clipboard_id);
-insert into storage.buckets(id,name,public,file_size_limit) values('clipboard-files','clipboard-files',false,20971520) on conflict(id) do update set public=false,file_size_limit=20971520;
-alter table public.clipboards enable row level security;
-alter table public.clipboard_items enable row level security;
-revoke all on public.clipboards from anon,authenticated;
-revoke all on public.clipboard_items from anon,authenticated;
--- Optional: enable pg_cron in Supabase, then schedule:
--- select cron.schedule('remove-expired-clipboards','*/15 * * * *',$$delete from public.clipboards where expires_at < now();$$);
+create table if not exists public.transfers(
+ id uuid primary key default gen_random_uuid(),
+ code_hash text not null unique,
+ kind text not null check(kind in ('text','image','file')),
+ file_name text,
+ mime_type text,
+ object_path text not null unique,
+ encrypted_size bigint not null default 0,
+ created_at timestamptz not null default now(),
+ expires_at timestamptz not null,
+ upload_complete boolean not null default false
+);
+create index if not exists transfers_expiry_idx on public.transfers(expires_at);
+create table if not exists public.clipboard_admins(user_id uuid primary key references auth.users(id) on delete cascade,created_at timestamptz default now());
+alter table public.transfers enable row level security;
+alter table public.clipboard_admins enable row level security;
+revoke all on public.transfers from anon,authenticated;
+revoke all on public.clipboard_admins from anon,authenticated;
+insert into storage.buckets(id,name,public,file_size_limit) values('clipboard-encrypted','clipboard-encrypted',false,104857600) on conflict(id) do update set public=false,file_size_limit=104857600;
+-- Add an admin after creating their Supabase Auth user:
+-- insert into public.clipboard_admins(user_id) values('AUTH_USER_UUID');
+-- Optional cleanup schedule (enable pg_cron first):
+-- select cron.schedule('delete-expired-transfer-rows','*/15 * * * *',$$delete from public.transfers where expires_at < now();$$);
