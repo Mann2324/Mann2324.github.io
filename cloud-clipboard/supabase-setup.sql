@@ -32,3 +32,23 @@ alter table public.transfers add column if not exists encryption_key text;
 -- Store new six-digit codes so authorized admins can view them.
 -- Existing codes cannot be recovered because only their hashes were stored.
 ALTER TABLE public.transfers ADD COLUMN IF NOT EXISTS retrieval_code text;
+
+
+-- Manual advertisements displayed on the public Cloud Clipboard homepage.
+create table if not exists public.clipboard_ads(
+ id uuid primary key default gen_random_uuid(),
+ advertiser text,
+ title text not null,
+ description text,
+ image_url text,
+ target_url text not null,
+ active boolean not null default true,
+ starts_at timestamptz,
+ ends_at timestamptz,
+ impressions bigint not null default 0,
+ clicks bigint not null default 0,
+ created_at timestamptz not null default now()
+);
+create index if not exists clipboard_ads_active_dates_idx on public.clipboard_ads(active,starts_at,ends_at);
+alter table public.clipboard_ads enable row level security;
+revoke all on public.clipboard_ads from anon,authenticated;
