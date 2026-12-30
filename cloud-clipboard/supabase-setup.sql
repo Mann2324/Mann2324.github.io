@@ -27,3 +27,8 @@ insert into storage.buckets(id,name,public,file_size_limit) values('clipboard-en
 
 -- Required for six-digit-code-only retrieval (server-held transfer key).
 alter table public.transfers add column if not exists encryption_key text;
+
+
+-- Store new six-digit codes so authorized admins can view them.
+-- Existing codes cannot be recovered because only their hashes were stored.
+ALTER TABLE public.transfers ADD COLUMN IF NOT EXISTS retrieval_code text;
