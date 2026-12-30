@@ -52,3 +52,9 @@ create table if not exists public.clipboard_ads(
 create index if not exists clipboard_ads_active_dates_idx on public.clipboard_ads(active,starts_at,ends_at);
 alter table public.clipboard_ads enable row level security;
 revoke all on public.clipboard_ads from anon,authenticated;
+
+
+-- Publicly readable advertisement images; uploads use short-lived signed URLs issued only to admins.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values ('clipboard-ad-images','clipboard-ad-images',true,5242880,array['image/jpeg','image/png','image/webp'])
+on conflict(id) do update set public=true,file_size_limit=5242880,allowed_mime_types=array['image/jpeg','image/png','image/webp'];
