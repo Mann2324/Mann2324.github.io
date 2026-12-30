@@ -3,48 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f8fc">
+  <meta name="theme-color" content="#f5f3ee">
   <meta name="description" content="A private, temporary space to move text and files between your devices.">
-  <title>Relay — Private file and text transfers</title>
+  <title>Relay — Move things between your devices</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <header class="top"><a class="brand" href="./" aria-label="Relay home"><span class="brand-symbol">r</span><span>relay<span class="brand-period">.</span></span></a><div class="top-note"><span class="status-dot"></span> PRIVATE TRANSFER SPACE</div></header>
+  <header class="top"><a class="brand" href="./" aria-label="Relay home"><span class="brand-mark">R</span><span>relay<span class="brand-dot">/</span></span></a><div class="top-center">A LITTLE SPACE BETWEEN YOUR DEVICES</div><div class="top-status"><i></i> READY WHEN YOU ARE</div></header>
   <main class="shell">
-    <section class="hero">
-      <div class="hero-copy"><div class="eyebrow">YOUR DEVICES, IN SYNC</div><h1>Send it once.<br><span>Get it anywhere.</span></h1><p>A simple place to pass notes, photos and files between your devices. No account needed to send or receive.</p><div class="hero-points"><span><b>01</b> Encrypt here</span><span><b>02</b> Share a code</span><span><b>03</b> Collect anywhere</span></div></div>
-      <div class="hero-visual" aria-hidden="true"><div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div><div class="visual-paper paper-back"><span class="paper-line long"></span><span class="paper-line"></span><span class="paper-line short"></span></div><div class="visual-paper paper-main"><div class="paper-icon">↗</div><div><strong>Ready to relay</strong><small>Across your devices</small></div><span class="paper-check">✓</span></div><span class="visual-star star-one">✳</span><span class="visual-star star-two">＋</span></div>
-    </section>
+    <section class="intro"><div class="intro-label"><span>01</span> THE DIGITAL HAND-OFF</div><h1>Things move.<br><em>Keep it simple.</em></h1><p>Send a note, photo or file from this device. Pick it up wherever you need it next.</p><div class="intro-foot"><span>NO ACCOUNT REQUIRED</span><span class="foot-line"></span><span>PRIVATE BY DESIGN</span></div><div class="intro-stamp" aria-hidden="true"><span>R</span><small>MOVE<br>BETWEEN</small></div></section>
     <section class="workspace" aria-label="Transfer workspace">
-      <div class="workspace-head"><div><span class="section-kicker">TRANSFER WORKSPACE</span><h2>What are you sending today?</h2></div><span class="secure-label"><span>⌑</span> Encrypted locally</span></div>
+      <div class="workspace-top"><div><span class="section-kicker">YOUR TRANSFER DESK</span><h2>What are we moving?</h2></div><span class="secure-label"><i></i> Encrypted on this device</span></div>
       <section class="type-grid" aria-label="Choose transfer type">
-        <button class="type-card selected" data-type="text" type="button"><span class="type-icon">Aa</span><span class="type-copy"><b>Text</b><small>Notes and links</small></span><span class="type-check">✓</span></button>
-        <button class="type-card" data-type="image" type="button"><span class="type-icon">▧</span><span class="type-copy"><b>Image</b><small>Photos and captures</small></span><span class="type-check">✓</span></button>
-        <button class="type-card" data-type="file" type="button"><span class="type-icon">↥</span><span class="type-copy"><b>File</b><small>Documents and more</small></span><span class="type-check">✓</span></button>
+        <button class="type-card selected" data-type="text" type="button"><span class="type-icon">T<span>x</span></span><b>Text</b><small>Words, links, notes</small><span class="type-check">✓</span></button>
+        <button class="type-card" data-type="image" type="button"><span class="type-icon image-icon">▧</span><b>Image</b><small>Photos, screenshots</small><span class="type-check">✓</span></button>
+        <button class="type-card" data-type="file" type="button"><span class="type-icon file-icon">↗</span><b>File</b><small>Docs and archives</small><span class="type-check">✓</span></button>
       </section>
-      <div class="tabs" role="tablist" aria-label="Transfer action"><button class="tab active" data-tab="send" type="button" role="tab"><span>↑</span> Send a transfer</button><button class="tab" data-tab="retrieve" type="button" role="tab"><span>↓</span> Receive a transfer</button></div>
+      <div class="tabs" role="tablist" aria-label="Transfer action"><button class="tab active" data-tab="send" type="button" role="tab"><span>01</span> Send something</button><button class="tab" data-tab="retrieve" type="button" role="tab"><span>02</span> Get something</button></div>
       <section class="panel" id="sendPanel">
-        <div id="textArea"><label for="payload">Your text</label><textarea id="payload" placeholder="Write or paste something you want on your other device…"></textarea></div>
-        <div id="fileArea" hidden><label id="fileLabel">Select a file</label><label class="drop" for="payloadFile"><span class="dropicon" id="dropIcon">↥</span><b>Drop a file here, or browse</b><small id="fileHint">Images and files up to 100 MB</small><span id="fileName"></span><span class="drop-browse">Choose file</span></label><input id="payloadFile" type="file" hidden></div>
-        <div class="actionrow"><button class="primary" id="sendBtn" type="button">Create secure transfer <span>→</span></button><span id="sendStatus" role="status" aria-live="polite"></span></div>
-        <div class="privacy-note"><span class="privacy-mark">⌑</span><p><b>Your content stays private</b><br>Encryption happens in your browser before anything is uploaded.</p></div>
+        <div id="textArea"><label for="payload">DROP YOUR TEXT HERE</label><textarea id="payload" placeholder="A link, a reminder, a snippet… anything you need on another screen."></textarea></div>
+        <div id="fileArea" hidden><label id="fileLabel">CHOOSE YOUR FILE</label><label class="drop" for="payloadFile"><span class="dropicon" id="dropIcon">↥</span><b>Drop it here</b><small id="fileHint">or browse your device · up to 100 MB</small><span id="fileName"></span><span class="drop-browse">Browse files</span></label><input id="payloadFile" type="file" hidden></div>
+        <div class="actionrow"><button class="primary" id="sendBtn" type="button">Make a transfer <span>↗</span></button><span id="sendStatus" role="status" aria-live="polite"></span></div>
+        <div class="privacy-note"><span class="privacy-mark">✳</span><p><b>Only you hold the key.</b><br>Your content is encrypted in your browser before upload.</p></div>
       </section>
       <section class="panel retrieve-panel" id="retrievePanel" hidden>
-        <label for="retrieveCode">Six-digit retrieval code</label><input id="retrieveCode" class="codeinput" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
-        <label for="secretLink">Private share link</label><input id="secretLink" placeholder="Paste the secure link shared with you">
-        <button class="primary full" id="retrieveBtn" type="button">Retrieve transfer <span>→</span></button>
-        <div class="privacy-note"><span class="privacy-mark">⌑</span><p><b>Two details unlock your transfer</b><br>Enter the code and the private link from the sender.</p></div><div id="retrieved"></div>
+        <label for="retrieveCode">YOUR SIX-DIGIT CODE</label><input id="retrieveCode" class="codeinput" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+        <label for="secretLink">THE PRIVATE LINK</label><input id="secretLink" placeholder="Paste the full link shared by the sender">
+        <button class="primary full" id="retrieveBtn" type="button">Get my transfer <span>↗</span></button>
+        <div class="privacy-note"><span class="privacy-mark">✳</span><p><b>Both pieces are needed.</b><br>Use the code and private link from the person who sent it.</p></div><div id="retrieved"></div>
       </section>
-      <section id="created" class="panel result" hidden><div class="success"><span>✓</span> Your transfer is ready</div><p class="result-label">Share this retrieval code</p><div class="codebox"><strong id="newCode">000000</strong><button id="copyCode" type="button">Copy code</button></div><label for="shareLink">Private share link</label><div class="sharebox"><input id="shareLink" readonly><button id="copyLink" type="button">Copy link</button></div><div class="privacy-note"><span class="privacy-mark">⌑</span><p><b>Keep your link safe</b><br>It contains the key required to decrypt your transfer.</p></div><small id="expiryText"></small></section>
+      <section id="created" class="panel result" hidden><div class="success"><span>✓</span> Transfer created</div><p class="result-label">PASS THIS CODE ALONG</p><div class="codebox"><strong id="newCode">000000</strong><button id="copyCode" type="button">Copy code</button></div><label for="shareLink">PRIVATE LINK</label><div class="sharebox"><input id="shareLink" readonly><button id="copyLink" type="button">Copy link</button></div><div class="privacy-note"><span class="privacy-mark">✳</span><p><b>Keep the link to yourself.</b><br>It contains the key required to decrypt your transfer.</p></div><small id="expiryText"></small></section>
     </section>
-    <section class="how" id="how"><div class="how-intro"><span class="section-kicker">THREE STEPS, THAT'S IT</span><h2>From one screen<br>to the next.</h2><p>No sign-up or app install. Just send, share and collect.</p></div><article class="how-step"><span class="step-number">01</span><h3>Create</h3><p>Choose text, an image or a file and create a transfer.</p></article><article class="how-step"><span class="step-number">02</span><h3>Pass it on</h3><p>Share the six-digit code and private link.</p></article><article class="how-step"><span class="step-number">03</span><h3>Pick it up</h3><p>Open Relay on another device and retrieve your content.</p></article></section>
+    <section class="steps" id="how"><div class="steps-title"><span class="section-kicker">HOW IT WORKS</span><h2>Three small steps.<br>One less hassle.</h2></div><article><span>01 / SEND</span><h3>Put it here.</h3><p>Choose text, an image or a file and create your transfer.</p></article><article><span>02 / SHARE</span><h3>Pass the details.</h3><p>Copy the retrieval code and private link.</p></article><article><span>03 / RECEIVE</span><h3>Pick it up.</h3><p>Open Relay on another device and retrieve your content.</p></article></section>
     <div class="adslot" id="ad-home"><span>ADVERTISEMENT</span></div>
   </main>
-  <footer><a class="footer-brand" href="./"><span class="brand-symbol small">r</span> relay.</a><span>Temporary transfers. Less friction.</span></footer>
+  <footer><a class="footer-brand" href="./">RELAY <span>/</span></a><span>Made for the in-between.</span><span>Temporary transfers · Less clutter</span></footer>
   <script src="app.js"></script>
 </body>
 </html>
