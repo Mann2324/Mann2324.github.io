@@ -1,27 +1,40 @@
-# Cloud Clipboard setup (one-time)
+# Cloud Clipboard — deployment
 
-This frontend is published at https://mann2324.github.io/cloud-clipboard/ . It needs a Supabase backend; GitHub Pages cannot securely store shared clipboard records or uploaded files by itself.
+## What is included
+- Text, image and any-file transfer up to 100 MB.
+- Random six-digit retrieval code and a private share link.
+- Browser-side AES-256-GCM encryption before upload; the decryption key stays in the URL fragment and is never sent to Supabase.
+- 24-hour expiry.
+- Admin portal with authenticated metadata view and manual deletion.
+- Ad placement placeholders.
 
-## A. Create Supabase project
-1. Create a project at https://supabase.com.
-2. In SQL Editor, run the SQL in `supabase-setup.sql` (in this folder).
-3. In Project Settings → API, copy the Project URL and anon/public key.
-4. Edit `app.js` and replace `YOUR_PROJECT_ID` and `YOUR_SUPABASE_ANON_KEY`.
+## 1. Configure Supabase
+1. Create a Supabase project at https://supabase.com.
+2. In SQL Editor, run `supabase-setup.sql`.
+3. In Project Settings → API, copy Project URL and anon/public key.
+4. Replace `YOUR_PROJECT_ID` and `YOUR_SUPABASE_ANON_KEY` in both `app.js` and `admin.js`. These are public browser credentials; never use the service-role key in frontend files.
 
-## B. Deploy the backend function
-1. Install Supabase CLI and run `supabase login`.
-2. Download the function source from `supabase-function.ts` in this folder.
-3. In a local Supabase CLI project, save it as `supabase/functions/clipboard/index.ts`.
-4. Run `supabase link --project-ref YOUR_PROJECT_ID`.
-5. Set the secret: `supabase secrets set SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY`.
-6. Deploy: `supabase functions deploy clipboard --no-verify-jwt`.
+## 2. Deploy Edge Function
+1. Install Supabase CLI and sign in: `supabase login`.
+2. Create a local project and place `supabase-function.ts` at `supabase/functions/clipboard/index.ts`.
+3. Link project: `supabase link --project-ref YOUR_PROJECT_ID`.
+4. Deploy: `supabase functions deploy clipboard`.
+5. The deployed function uses Supabase's SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY environment variables.
 
-Never put the service-role key in GitHub or app.js. The function checks the six-digit code itself.
+## 3. Create the first admin
+1. In Supabase Dashboard → Authentication → Users, create an admin user with email/password.
+2. Copy that user's UUID.
+3. In SQL Editor run: `insert into public.clipboard_admins(user_id) values('PASTE-USER-UUID');`
+4. Open `https://mann2324.github.io/cloud-clipboard/admin.html` and sign in.
 
-## C. Use it
-Open https://mann2324.github.io/cloud-clipboard/ and click New code. Enter the same code on another device. Anyone with the code can read, add and delete clipboard items. Every clipboard expires 24 hours after creation; adding items does not extend it. Files are limited to 20 MB each.
+Only users listed in clipboard_admins can use admin actions. Admins see transfer metadata but cannot decrypt file content or see the private encryption key.
 
-## Security note
-Six-digit codes are convenient but have only one million possibilities. This implementation hashes codes in the database and stores files in a private bucket, but it does not include durable per-IP rate limiting. Do not use it for sensitive data or expose codes publicly. Add a rate-limit service before high-volume public use.
+## 4. Configure ads
+The site includes ad placement areas. Create an AdSense account at https://adsense.google.com, complete site review/approval, then add the publisher script and your ad-unit code to index.html. Do not click your own ads. Earnings are not guaranteed and depend on approval, eligible traffic and advertiser demand.
 
-For reliable automatic cleanup of expired file objects, configure a scheduled cleanup job in Supabase. Opening an expired clipboard also removes its database record; the SQL includes an optional pg_cron job for expired database records.
+## Security and product behavior
+The six-digit code identifies a transfer; it is not the encryption key. The recipient needs the full private share link (or the key from it) to decrypt. This is necessary for genuine end-to-end encryption. The key is stored in the URL fragment, which browsers do not send to the server. Anyone holding the full link can decrypt the transfer, so share it privately.
+
+The backend stores encrypted bytes only. Admins can delete transfers but cannot inspect contents. A 6-digit code has limited entropy; this starter uses hashed codes but production launch should add per-IP rate limiting, abuse throttling, monitoring, and scheduled storage cleanup. Expiry metadata is 24 hours; configure a scheduled cleanup job to remove expired storage objects. Supabase storage and bandwidth quotas/pricing apply.
+
+This project has not been connected to a Supabase project or deployed from GitHub. Configure the project and function before live transfers can work.
