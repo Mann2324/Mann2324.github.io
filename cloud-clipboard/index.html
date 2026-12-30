@@ -23,14 +23,14 @@
         <button class="type-card" data-type="image" type="button"><span class="type-icon image-icon">▧</span><b>Image</b><small>Photos, screenshots</small><span class="type-check">✓</span></button>
         <button class="type-card" data-type="file" type="button"><span class="type-icon file-icon">↗</span><b>File</b><small>Docs and archives</small><span class="type-check">✓</span></button>
       </section>
-      <div class="tabs" aria-label="Transfer actions"><span class="tab active"><span>01</span> Send something</span><span class="tab active"><span>02</span> Get something</span></div><div class="panels-grid">
+      <div class="tabs" role="tablist" aria-label="Transfer actions"><button class="tab active" id="sendTab" type="button" role="tab" aria-selected="true" aria-controls="sendPanel"><span>01</span> Send something</button><button class="tab" id="retrieveTab" type="button" role="tab" aria-selected="false" aria-controls="retrievePanel"><span>02</span> Get something</button></div><div class="panels-grid">
       <section class="panel" id="sendPanel">
         <div id="textArea"><label for="payload">DROP YOUR TEXT HERE</label><textarea id="payload" placeholder="A link, a reminder, a snippet… anything you need on another screen."></textarea></div>
         <div id="fileArea" hidden><label id="fileLabel">CHOOSE YOUR FILE</label><label class="drop" for="payloadFile"><span class="dropicon" id="dropIcon">↥</span><b>Drop it here</b><small id="fileHint">or browse your device · up to 100 MB</small><span id="fileName"></span><span class="drop-browse">Browse files</span></label><input id="payloadFile" type="file" hidden></div>
         <div class="actionrow"><button class="primary" id="sendBtn" type="button">Make a transfer <span>↗</span></button><span id="sendStatus" role="status" aria-live="polite"></span></div>
         <div class="privacy-note"><span class="privacy-mark">✳</span><p><b>Encrypted before storage.</b><br>Your content is encrypted in your browser. The service securely stores the key so retrieval works with your six-digit code alone.</p></div>
       </section>
-      <section class="panel retrieve-panel" id="retrievePanel">
+      <section class="panel retrieve-panel" id="retrievePanel" hidden>
         <label for="retrieveCode">YOUR SIX-DIGIT CODE</label><input id="retrieveCode" class="codeinput" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
         <button class="primary full" id="retrieveBtn" type="button">Get my transfer <span>↗</span></button>
         <div class="privacy-note"><span class="privacy-mark">✳</span><p><b>Just the six-digit code.</b><br>Enter the code shared by the sender to retrieve your transfer.</p></div><div id="retrieved"></div>
