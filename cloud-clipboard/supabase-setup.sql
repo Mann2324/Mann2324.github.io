@@ -24,3 +24,6 @@ insert into storage.buckets(id,name,public,file_size_limit) values('clipboard-en
 -- Optional automatic storage + database cleanup (enable pg_cron in Supabase first):
 -- select cron.schedule('delete-expired-transfer-objects','*/15 * * * *',$delete from storage.objects where bucket_id='clipboard-encrypted' and name in (select object_path from public.transfers where expires_at < now());$);
 -- select cron.schedule('delete-expired-transfer-rows','*/15 * * * *',$delete from public.transfers where expires_at < now();$);
+
+-- Required for six-digit-code-only retrieval (server-held transfer key).
+alter table public.transfers add column if not exists encryption_key text;
