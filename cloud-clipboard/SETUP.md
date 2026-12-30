@@ -33,7 +33,7 @@ Only users listed in clipboard_admins can use admin actions. Admins see transfer
 The site includes ad placement areas. Create an AdSense account at https://adsense.google.com, complete site review/approval, then add the publisher script and your ad-unit code to index.html. Do not click your own ads. Earnings are not guaranteed and depend on approval, eligible traffic and advertiser demand.
 
 ## Security and product behavior
-The six-digit code identifies a transfer; it is not the encryption key. The recipient needs the full private share link (or the key from it) to decrypt. This is necessary for genuine end-to-end encryption. The key is stored in the URL fragment, which browsers do not send to the server. Anyone holding the full link can decrypt the transfer, so share it privately.
+Enable the two optional pg_cron cleanup statements in the SQL setup after enabling pg_cron, so expired encrypted storage objects and metadata are deleted automatically. The six-digit code identifies a transfer; it is not the encryption key. The recipient needs the full private share link (or the key from it) to decrypt. This is necessary for genuine end-to-end encryption. The key is stored in the URL fragment, which browsers do not send to the server. Anyone holding the full link can decrypt the transfer, so share it privately.
 
 The backend stores encrypted bytes only. Admins can delete transfers but cannot inspect contents. A 6-digit code has limited entropy; this starter uses hashed codes but production launch should add per-IP rate limiting, abuse throttling, monitoring, and scheduled storage cleanup. Expiry metadata is 24 hours; configure a scheduled cleanup job to remove expired storage objects. Supabase storage and bandwidth quotas/pricing apply.
 
