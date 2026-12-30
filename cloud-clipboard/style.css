@@ -6,3 +6,6 @@
 /* Cloud Clipboard cloud brand mark */
 .brand-mark svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.intro-stamp>svg{width:66px;height:66px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-12deg)}
 @media(max-width:650px){.intro-stamp>svg{width:48px;height:48px}}
+
+/* Side-by-side send and retrieve panels */
+.panels-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panels-grid>.panel{min-width:0}.tabs{justify-content:space-between}.tabs .tab{cursor:default}@media(max-width:700px){.panels-grid{grid-template-columns:1fr;gap:24px}}
