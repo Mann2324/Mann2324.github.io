@@ -21,5 +21,6 @@ revoke all on public.clipboard_admins from anon,authenticated;
 insert into storage.buckets(id,name,public,file_size_limit) values('clipboard-encrypted','clipboard-encrypted',false,104857600) on conflict(id) do update set public=false,file_size_limit=104857600;
 -- Add an admin after creating their Supabase Auth user:
 -- insert into public.clipboard_admins(user_id) values('AUTH_USER_UUID');
--- Optional cleanup schedule (enable pg_cron first):
--- select cron.schedule('delete-expired-transfer-rows','*/15 * * * *',$$delete from public.transfers where expires_at < now();$$);
+-- Optional automatic storage + database cleanup (enable pg_cron in Supabase first):
+-- select cron.schedule('delete-expired-transfer-objects','*/15 * * * *',$delete from storage.objects where bucket_id='clipboard-encrypted' and name in (select object_path from public.transfers where expires_at < now());$);
+-- select cron.schedule('delete-expired-transfer-rows','*/15 * * * *',$delete from public.transfers where expires_at < now();$);
