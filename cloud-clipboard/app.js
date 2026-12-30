@@ -19,3 +19,4 @@ async function retrieve(){try{let code=$("retrieveCode").value.trim(),keyText=$(
 $("retrieveBtn").onclick=retrieve;
 $("copyCode").onclick=()=>navigator.clipboard.writeText($("newCode").textContent);$("copyLink").onclick=()=>navigator.clipboard.writeText($("shareLink").value);
 (function fromHash(){const p=new URLSearchParams(location.hash.slice(1));const c=p.get("code");if(c){$("retrieveCode").value=c;$("secretLink").value=location.href;document.querySelector('[data-tab="retrieve"]').click()}})();
+const closeAdButton=$("closeAd");if(closeAdButton){closeAdButton.addEventListener("click",()=>{$("ad-home").hidden=true;});}
