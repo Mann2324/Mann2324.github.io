@@ -9,3 +9,7 @@
 
 /* Side-by-side send and retrieve panels */
 .panels-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panels-grid>.panel{min-width:0}.tabs{justify-content:space-between}.tabs .tab{cursor:pointer}.panels-grid>.panel[hidden]{display:none}@media(max-width:700px){.panels-grid{grid-template-columns:1fr;gap:24px}}
+
+
+/* Visible feedback while a file is dragged over the page */
+.drop.drag-over{border:2px dashed #6657e8;background:#f0efff;box-shadow:inset 0 0 0 3px #e5e2ff}
