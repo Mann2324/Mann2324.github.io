@@ -1,14 +1,79 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8fc"><title>Cloud Clipboard — Share between devices</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<body><header class="top"><a class="brand" href="./"><span>▣</span> Cloud Clipboard</a><nav><a href="#how">How it works</a><a href="admin.html">Admin</a></nav></header>
-<main class="shell"><section class="intro"><div class="eyebrow">PRIVATE · ENCRYPTED · TEMPORARY</div><h1>Copy & paste<br><em>between devices.</em></h1><p>Send text, photos and files securely. Get a six-digit code and retrieve your transfer on another device.</p><div class="trust">🔒 End-to-end encrypted <span>·</span> ⏱ Automatically expires in 24 hours</div></section>
-<section class="type-grid"><button class="type-card selected" data-type="text"><span>✍️</span><b>Text</b><small>Notes, links and code</small></button><button class="type-card" data-type="image"><span>📷</span><b>Images</b><small>Photos and screenshots</small></button><button class="type-card" data-type="file"><span>📦</span><b>Files</b><small>Documents and archives</small></button></section>
-<div class="tabs"><button class="tab active" data-tab="send">↑ Send</button><button class="tab" data-tab="retrieve">↓ Retrieve</button></div>
-<section class="panel" id="sendPanel"><div id="textArea"><label for="payload">Your content</label><textarea id="payload" placeholder="Paste your text here…"></textarea></div>
-<div id="fileArea" hidden><label id="fileLabel">Upload image or file</label><label class="drop" for="payloadFile"><span class="dropicon" id="dropIcon">📷</span><b>Choose a file or drag & drop</b><small id="fileHint">Images and files up to 100 MB</small><span id="fileName"></span></label><input id="payloadFile" type="file" hidden></div>
-<div class="actionrow"><button class="primary" id="sendBtn">↑ Send text</button><span id="sendStatus" role="status"></span></div><p class="privacy">Your content is encrypted in this browser before it is uploaded. We cannot read it.</p></section>
-<section class="panel" id="retrievePanel" hidden><label for="retrieveCode">Enter your six-digit code</label><input id="retrieveCode" class="codeinput" inputmode="numeric" maxlength="6" placeholder="000000"><label for="secretLink">Secret key / secure share link</label><input id="secretLink" placeholder="Paste the secure link shared by the sender"><button class="primary full" id="retrieveBtn">Retrieve securely</button><p class="privacy">For end-to-end encryption, you need the sender's secure link or secret key as well as the six-digit code.</p><div id="retrieved"></div></section>
-<section id="created" class="panel result" hidden><div class="success">✓ Transfer encrypted and uploaded</div><p>Your retrieval code</p><div class="codebox"><strong id="newCode">000000</strong><button id="copyCode">Copy code</button></div><label>Private secure link (includes decryption key)</label><div class="sharebox"><input id="shareLink" readonly><button id="copyLink">Copy link</button></div><p class="privacy">Share the secure link with your recipient. The six-digit code is useful as a reference, but cannot decrypt the content by itself.</p><small id="expiryText"></small></section>
-<section id="how" class="how"><h2>How it works</h2><div><b>1. Send</b><p>Choose text, image or file and send it.</p></div><div><b>2. Share</b><p>Copy your six-digit code and secure link.</p></div><div><b>3. Retrieve</b><p>Open the link on another device and download or copy your content.</p></div></section>
-<div class="adslot" id="ad-home">Advertisement</div></main><footer>Cloud Clipboard · Private temporary transfers · <a href="admin.html">Admin portal</a></footer>
-<script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <meta name="description" content="A simple, private way to move text and files between your devices.">
+  <title>Cloud Clipboard — Your things, in transit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" aria-label="Cloud Clipboard home"><span class="brand-mark">c.</span><span>cloud<span class="brand-light">clipboard</span></span></a>
+    <nav aria-label="Main navigation"><a href="#how">How it works</a><a class="nav-admin" href="admin.html">Admin <span>↗</span></a></nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL TRANSFER SPACE</div>
+        <h1>Move it here.<br><span>Pick it up anywhere.</span></h1>
+        <p>Send a note, photo or file from one device and pick it up on another. No account, no clutter.</p>
+        <div class="trust-row"><span class="trust-icon">⌑</span> Encrypted before upload <i></i><span>Temporary by design</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="float-card card-back"><span>↗</span><b>On its way</b><small>Across your devices</small></div>
+        <div class="float-card card-front"><div class="mini-file">↗</div><div><b>Your files</b><small>Move without friction</small></div><span class="spark">✳</span></div>
+        <div class="art-dot dot-a"></div><div class="art-dot dot-b"></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Clipboard transfer">
+      <div class="workspace-head"><div><span class="section-kicker">TRANSFER DESK</span><h2>What would you like to move?</h2></div><span class="private-pill"><span>●</span> Private session</span></div>
+      <section class="type-grid" aria-label="Choose transfer type">
+        <button class="type-card selected" data-type="text" type="button"><span class="type-icon">T</span><b>Text</b><small>Notes, links, snippets</small><span class="type-check">✓</span></button>
+        <button class="type-card" data-type="image" type="button"><span class="type-icon image-icon">▧</span><b>Image</b><small>Photos, screenshots</small><span class="type-check">✓</span></button>
+        <button class="type-card" data-type="file" type="button"><span class="type-icon file-icon">↥</span><b>File</b><small>Documents, archives</small><span class="type-check">✓</span></button>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Transfer action"><button class="tab active" data-tab="send" type="button" role="tab">↑ <span>Send something</span></button><button class="tab" data-tab="retrieve" type="button" role="tab">↓ <span>Retrieve a transfer</span></button></div>
+
+      <section class="panel" id="sendPanel">
+        <div id="textArea"><label for="payload">Your message</label><textarea id="payload" placeholder="Drop your text, a link or a quick note here…"></textarea></div>
+        <div id="fileArea" hidden><label id="fileLabel">Choose an image or file</label><label class="drop" for="payloadFile"><span class="dropicon" id="dropIcon">↥</span><b>Choose a file or drop it here</b><small id="fileHint">Images and files up to 100 MB</small><span id="fileName"></span><span class="drop-browse">Browse files</span></label><input id="payloadFile" type="file" hidden></div>
+        <div class="actionrow"><button class="primary" id="sendBtn" type="button">↑ &nbsp; Create transfer</button><span id="sendStatus" role="status" aria-live="polite"></span></div>
+        <div class="privacy-note"><span>⌑</span><p><b>Private by default</b><br>Your content is encrypted on this device before it leaves your browser.</p></div>
+      </section>
+
+      <section class="panel retrieve-panel" id="retrievePanel" hidden>
+        <label for="retrieveCode">Six-digit retrieval code</label><input id="retrieveCode" class="codeinput" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+        <label for="secretLink">Secure share link</label><input id="secretLink" placeholder="Paste the full link from the sender">
+        <button class="primary full" id="retrieveBtn" type="button">Retrieve transfer &nbsp; ↓</button>
+        <div class="privacy-note"><span>⌑</span><p><b>Two-part protection</b><br>You need the code and secure link (which contains the decryption key) to open a transfer.</p></div>
+        <div id="retrieved"></div>
+      </section>
+
+      <section id="created" class="panel result" hidden>
+        <div class="success"><span>✓</span> Your transfer is ready</div>
+        <p class="result-label">Share this retrieval code</p>
+        <div class="codebox"><strong id="newCode">000000</strong><button id="copyCode" type="button">Copy code</button></div>
+        <label for="shareLink">Your private share link</label>
+        <div class="sharebox"><input id="shareLink" readonly><button id="copyLink" type="button">Copy link</button></div>
+        <div class="privacy-note"><span>⌑</span><p><b>Keep the link private</b><br>The link contains the key needed to decrypt your transfer.</p></div>
+        <small id="expiryText"></small>
+      </section>
+    </section>
+
+    <section class="how" id="how"><div class="how-heading"><span class="section-kicker">THREE SIMPLE STEPS</span><h2>From here to there.</h2></div><div class="how-step"><span class="step-number">01</span><h3>Send</h3><p>Choose text, an image or a file and create your transfer.</p></div><div class="how-step"><span class="step-number">02</span><h3>Share</h3><p>Copy the retrieval code and private link for your other device.</p></div><div class="how-step"><span class="step-number">03</span><h3>Pick it up</h3><p>Open the link, enter the code and retrieve your content.</p></div></section>
+    <div class="adslot" id="ad-home"><span>ADVERTISEMENT</span></div>
+  </main>
+  <footer><a class="footer-brand" href="./">cloudclipboard</a><span>Simple transfers. More freedom.</span><a href="admin.html">Admin portal ↗</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
