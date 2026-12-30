@@ -33,4 +33,26 @@ async function retrieve(){try{const code=$("retrieveCode").value.trim();if(!/^\d
 $("retrieveBtn").onclick=retrieve;
 $("copyCode").onclick=()=>navigator.clipboard.writeText($("newCode").textContent);
 
+
+// Load the currently active manually managed advertisement.
+let currentAdId=null;
+async function loadAdvertisement(){
+  try{
+    const d=await api("get_ads");
+    const ad=(d.ads||[])[0];
+    if(!ad)return;
+    currentAdId=ad.id;
+    const slot=$("ad-home"),content=$("ad-content");
+    content.innerHTML="";
+    const label=document.createElement("span");label.className="ad-label";label.textContent="ADVERTISEMENT";content.append(label);
+    if(ad.image_url){const img=document.createElement("img");img.className="ad-image";img.src=ad.image_url;img.alt=ad.title||"Sponsored advertisement";img.loading="lazy";content.append(img)}
+    const title=document.createElement("strong");title.textContent=ad.title||"Sponsored";content.append(title);
+    if(ad.description){const desc=document.createElement("small");desc.textContent=ad.description;content.append(desc)}
+    if(ad.advertiser){const by=document.createElement("small");by.className="ad-by";by.textContent="Sponsored by "+ad.advertiser;content.append(by)}
+    if(ad.target_url){const link=document.createElement("a");link.className="ad-visit";link.href=ad.target_url;link.target="_blank";link.rel="noopener noreferrer sponsored";link.textContent="Learn more";link.addEventListener("click",()=>{api("ad_click",{ad_id:currentAdId}).catch(()=>{})});content.append(link)}
+    slot.hidden=false;
+  }catch(e){console.warn("Advertisement could not be loaded",e)}
+}
 const closeAdButton=$("closeAd");if(closeAdButton){closeAdButton.addEventListener("click",()=>{$("ad-home").hidden=true;});}
+loadAdvertisement();
+
