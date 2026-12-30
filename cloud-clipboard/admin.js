@@ -10,7 +10,7 @@ function render(){const q=$("search").value.toLowerCase();$("rows").innerHTML=""
 function decodeKey(s){const v=s.replace(/-/g,"+").replace(/_/g,"/");return Uint8Array.from(atob(v+"=".repeat((4-v.length%4)%4)),ch=>ch.charCodeAt(0))}
 async function decryptTransfer(buffer,keyText){const bytes=new Uint8Array(buffer),iv=bytes.slice(0,12),cipher=bytes.slice(12);const key=await crypto.subtle.importKey("raw",decodeKey(keyText),{name:"AES-GCM"},false,["decrypt"]);return crypto.subtle.decrypt({name:"AES-GCM",iv},key,cipher)}
 async function downloadTransfer(x){try{const b=await adminCall("admin_download",{transfer_id:x.id});const r=await fetch(b.url);if(!r.ok)throw Error("Could not download encrypted data.");const plain=await decryptTransfer(await r.arrayBuffer(),b.encryption_key);const mime=b.mime_type||"application/octet-stream";const blob=new Blob([plain],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=b.file_name||(b.kind==="text"?"clipboard-text.txt":"clipboard-download");document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}catch(e){alert("Download failed: "+(e.message||String(e)))}}
-$("loginBtn").onclick=login;$("reload").onclick=load;$("search").onkeydown=e=>{if(e.key==="Enter")load()};$("logout").onclick=async()=>{await sb.auth.signOut();location.reload()};show();
+$("loginBtn").onclick=login;$("reload").onclick=load;$("search").onkeydown=e=>{if(e.key==="Enter")load()};$("logout").onclick=async()=>{await sb.auth.signOut();location.reload()};
 
 
 // Manual advertisement management
@@ -20,3 +20,4 @@ async function loadAds(){const body=$("adRows");body.innerHTML="<tr><td colspan=
 $("adForm").addEventListener("submit",async e=>{e.preventDefault();const msg=$("adMsg");msg.textContent="Saving…";try{await adminCall("admin_ad_save",{ad:{id:$("adId").value||null,advertiser:$("adAdvertiser").value.trim(),title:$("adTitle").value.trim(),description:$("adDescription").value.trim(),image_url:$("adImage").value.trim(),target_url:$("adUrl").value.trim(),starts_at:$("adStart").value||null,ends_at:$("adEnd").value||null,active:$("adActive").checked}});msg.textContent="Advertisement saved.";resetAdForm();await loadAds()}catch(e){msg.textContent="Save failed: "+e.message}});
 $("adReset").onclick=resetAdForm;$("adsReload").onclick=loadAds;
 const originalShow=show;show=async function(){await originalShow();if(!$("dashboard").hidden)await loadAds()};
+show();
